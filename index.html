@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c35">
+<meta name="description" content="Free Fuel Cost & Mileage Calculator by BIDYUTSCREATIONS. Calculate vehicle mileage, fuel required and trip expenses.">
+<title>Fuel Cost & Mileage Calculator | BIDYUTSCREATIONS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Assamese:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#087f70;--deep:#123c35;--ink:#18312e;--muted:#647874;--bg:#f3f8f6;--line:#dce9e4;--white:#fff;--shadow:0 12px 34px #0b51400d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 0%,#e0f2eb 0,transparent 35%),var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Assamese","Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(125deg,#103c35,#087f70 65%,#13a18b);color:#fff;padding:24px 18px 42px}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-size:15px;font-weight:800;letter-spacing:2px}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:1.3px;margin-top:5px;opacity:.85}
+.langs{display:flex;gap:6px}.langs button{border:1px solid #ffffff70;background:#ffffff18;color:#fff;border-radius:20px;padding:8px 12px;font-weight:700;cursor:pointer}.langs button.active,.langs button:hover{background:#fff;color:#075b52}
+.hero{padding:42px 0 0;max-width:720px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#bce8dc}.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0 13px}.hero p{color:#e0f4ef;line-height:1.7;margin:0;font-size:15px}
+main{padding:28px 16px 46px}.intro{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.panel h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 19px}
+.field{margin:0 0 14px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 7px}.field input,.field select{width:100%;border:1px solid #d5e3de;border-radius:11px;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);background:#fbfdfc;outline:none}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #087f7018}.unit{color:var(--muted);font-weight:500}
+button.action{border:0;background:var(--green);color:#fff;border-radius:11px;padding:12px 17px;font-weight:800;font-size:13px;cursor:pointer;width:100%;transition:.2s}button.action:hover{background:#075b52;transform:translateY(-1px)}button.secondary{background:#e7f3ef;color:#08685b}button.secondary:hover{background:#d5ebe3;color:#075b52}
+.result{display:none;margin-top:16px;background:#eff8f4;border:1px solid #d5eae1;border-radius:13px;padding:15px}.result.show{display:block}.result-title{font-size:11px;font-weight:800;color:#39746a;text-transform:uppercase;letter-spacing:1px}.big{font-size:30px;font-weight:800;color:#075b52;margin:4px 0}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.detail{background:#fff;border:1px solid #e1eee8;border-radius:10px;padding:10px}.detail span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.detail strong{font-size:14px;overflow-wrap:anywhere}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0 0}.wide{grid-column:1/-1}.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tip{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.tip b{display:block;font-size:13px;margin-bottom:5px}.tip span{font-size:11px;color:var(--muted);line-height:1.6}
+footer{text-align:center;background:#e8f1ed;padding:26px 16px 32px;color:var(--muted);font-size:11px;line-height:1.8}footer strong{color:#075b52;letter-spacing:1.4px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.tips{grid-template-columns:1fr}.hero{padding-top:32px}.panel{padding:18px}.details{grid-template-columns:1fr 1fr}}
+@media print{header{padding:15px;background:#fff;color:#000}.hero p,.eyebrow{color:#333}.langs,button.action,footer{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}.grid{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">BIDYUTSCREATIONS<small>Create • Inspire • Grow</small></div>
+   <div class="langs" aria-label="Choose language">
+    <button class="active" data-lang="en">English</button><button data-lang="as">অসমীয়া</button><button data-lang="hi">हिन्दी</button>
+   </div>
+  </div>
+  <section class="hero">
+   <div class="eyebrow" data-i18n="eyebrow">SMART TRAVEL UTILITY</div>
+   <h1 data-i18n="heading">Fuel Cost & Mileage Calculator</h1>
+   <p data-i18n="intro">Calculate your vehicle's mileage, estimate the fuel needed for a trip and work out your expected fuel cost in seconds.</p>
+  </section>
+ </div>
+</header>
+<main class="wrap">
+ <p class="intro" data-i18n="instruction">Enter your own distance, fuel quantity and local fuel price. Results are estimates based on the values you provide.</p>
+ <section class="grid">
+  <article class="panel">
+   <h2 data-i18n="mileageTitle">Mileage Calculator</h2>
+   <p class="sub" data-i18n="mileageSub">Find your vehicle's average mileage from distance travelled and fuel consumed.</p>
+   <div class="field"><label for="distance" data-i18n="distanceLabel">Distance travelled (km)</label><input id="distance" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 250"></div>
+   <div class="field"><label for="fuelUsed" data-i18n="fuelUsedLabel">Fuel consumed (litres)</label><input id="fuelUsed" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 5"></div>
+   <button class="action" id="mileageBtn" data-i18n="calculateMileage">Calculate Mileage</button>
+   <div class="result" id="mileageResult" aria-live="polite"></div>
+  </article>
+  <article class="panel">
+   <h2 data-i18n="tripTitle">Trip Fuel & Cost Calculator</h2>
+   <p class="sub" data-i18n="tripSub">Estimate how much fuel and money you may need for a journey.</p>
+   <div class="field"><label for="tripDistance" data-i18n="tripDistanceLabel">Trip distance (km)</label><input id="tripDistance" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 200"></div>
+   <div class="field"><label for="mileage" data-i18n="vehicleMileageLabel">Vehicle mileage (km/litre)</label><input id="mileage" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 40"></div>
+   <div class="field"><label for="fuelPrice" data-i18n="fuelPriceLabel">Fuel price (₹ per litre)</label><input id="fuelPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100"></div>
+   <button class="action" id="tripBtn" data-i18n="calculateTrip">Calculate Trip Cost</button>
+   <div class="result" id="tripResult" aria-live="polite"></div>
+  </article>
+  <article class="panel">
+   <h2 data-i18n="monthlyTitle">Monthly Fuel Expense</h2>
+   <p class="sub" data-i18n="monthlySub">Estimate your monthly fuel requirement and expense from your daily travel.</p>
+   <div class="field"><label for="dailyDistance" data-i18n="dailyDistanceLabel">Daily distance (km)</label><input id="dailyDistance" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 30"></div>
+   <div class="field"><label for="monthlyMileage" data-i18n="monthlyMileageLabel">Vehicle mileage (km/litre)</label><input id="monthlyMileage" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 40"></div>
+   <div class="field"><label for="monthlyPrice" data-i18n="monthlyPriceLabel">Fuel price (₹ per litre)</label><input id="monthlyPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100"></div>
+   <div class="field"><label for="days" data-i18n="daysLabel">Travel days per month</label><input id="days" type="number" min="1" max="31" step="1" inputmode="numeric" value="30"></div>
+   <button class="action" id="monthlyBtn" data-i18n="calculateMonthly">Calculate Monthly Expense</button>
+   <div class="result" id="monthlyResult" aria-live="polite"></div>
+  </article>
+  <article class="panel">
+   <h2 data-i18n="compareTitle">Compare Two Vehicles</h2>
+   <p class="sub" data-i18n="compareSub">Compare estimated fuel expenses for the same trip using two different mileage figures.</p>
+   <div class="field"><label for="compareDistance" data-i18n="compareDistanceLabel">Trip distance (km)</label><input id="compareDistance" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 300"></div>
+   <div class="field"><label for="mileageA" data-i18n="vehicleAMileage">Vehicle A mileage (km/litre)</label><input id="mileageA" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 35"></div>
+   <div class="field"><label for="mileageB" data-i18n="vehicleBMileage">Vehicle B mileage (km/litre)</label><input id="mileageB" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 50"></div>
+   <div class="field"><label for="comparePrice" data-i18n="comparePriceLabel">Fuel price (₹ per litre)</label><input id="comparePrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100"></div>
+   <button class="action" id="compareBtn" data-i18n="compareVehicles">Compare Fuel Cost</button>
+   <div class="result" id="compareResult" aria-live="polite"></div>
+  </article>
+  <article class="panel wide">
+   <h2 data-i18n="tipsTitle">Helpful Notes</h2>
+   <div class="tips">
+    <div class="tip"><b data-i18n="tip1Title">Use actual figures</b><span data-i18n="tip1Text">For a better mileage estimate, record the distance travelled and fuel filled as accurately as possible.</span></div>
+    <div class="tip"><b data-i18n="tip2Title">Check local fuel prices</b><span data-i18n="tip2Text">Fuel prices can vary by location and date. Enter the current price applicable to you.</span></div>
+    <div class="tip"><b data-i18n="tip3Title">Estimates only</b><span data-i18n="tip3Text">Actual mileage and trip cost may vary with traffic, road conditions, load and driving style.</span></div>
+   </div>
+   <p class="note" data-i18n="disclaimer">This calculator provides estimates only. It does not fetch live fuel prices or vehicle data. Currency is shown in ₹; enter the fuel price applicable to your location.</p>
+   <button class="action secondary" id="printBtn" style="max-width:220px;margin-top:16px" data-i18n="print">Print / Save as PDF</button>
+  </article>
+ </section>
+</main>
+<footer><strong>BIDYUTSCREATIONS</strong><br><span data-i18n="tagline">Create • Inspire • Grow</span><br><span data-i18n="created">Created by Bidyut Kalita</span></footer>
+<script>
+(() => {
+"use strict";
+const t = {
+en:{
+eyebrow:"SMART TRAVEL UTILITY",heading:"Fuel Cost & Mileage Calculator",intro:"Calculate your vehicle's mileage, estimate the fuel needed for a trip and work out your expected fuel cost in seconds.",instruction:"Enter your own distance, fuel quantity and local fuel price. Results are estimates based on the values you provide.",
+mileageTitle:"Mileage Calculator",mileageSub:"Find your vehicle's average mileage from distance travelled and fuel consumed.",distanceLabel:"Distance travelled (km)",fuelUsedLabel:"Fuel consumed (litres)",calculateMileage:"Calculate Mileage",
+tripTitle:"Trip Fuel & Cost Calculator",tripSub:"Estimate how much fuel and money you may need for a journey.",tripDistanceLabel:"Trip distance (km)",vehicleMileageLabel:"Vehicle mileage (km/litre)",fuelPriceLabel:"Fuel price (₹ per litre)",calculateTrip:"Calculate Trip Cost",
+monthlyTitle:"Monthly Fuel Expense",monthlySub:"Estimate your monthly fuel requirement and expense from your daily travel.",dailyDistanceLabel:"Daily distance (km)",monthlyMileageLabel:"Vehicle mileage (km/litre)",monthlyPriceLabel:"Fuel price (₹ per litre)",daysLabel:"Travel days per month",calculateMonthly:"Calculate Monthly Expense",
+compareTitle:"Compare Two Vehicles",compareSub:"Compare estimated fuel expenses for the same trip using two different mileage figures.",compareDistanceLabel:"Trip distance (km)",vehicleAMileage:"Vehicle A mileage (km/litre)",vehicleBMileage:"Vehicle B mileage (km/litre)",comparePriceLabel:"Fuel price (₹ per litre)",compareVehicles:"Compare Fuel Cost",
+tipsTitle:"Helpful Notes",tip1Title:"Use actual figures",tip1Text:"For a better mileage estimate, record the distance travelled and fuel filled as accurately as possible.",tip2Title:"Check local fuel prices",tip2Text:"Fuel prices can vary by location and date. Enter the current price applicable to you.",tip3Title:"Estimates only",tip3Text:"Actual mileage and trip cost may vary with traffic, road conditions, load and driving style.",disclaimer:"This calculator provides estimates only. It does not fetch live fuel prices or vehicle data. Currency is shown in ₹; enter the fuel price applicable to your location.",print:"Print / Save as PDF",tagline:"Create • Inspire • Grow",created:"Created by Bidyut Kalita",
+invalid:"Please enter valid numbers greater than zero in all required fields.",mileageResult:"Estimated mileage",fuelNeeded:"Fuel required",estimatedCost:"Estimated cost",totalDistance:"Total distance",monthlyDistance:"Monthly distance",monthlyFuel:"Monthly fuel",vehicleA:"Vehicle A cost",vehicleB:"Vehicle B cost",saving:"Estimated lower cost",perMonth:"per month",litres:"litres",kmpl:"km/litre",currency:"₹"
+},
+as:{
+eyebrow:"স্মাৰ্ট যাত্ৰা সহায়ক",heading:"ইন্ধন ব্যয় আৰু মাইলেজ কেলকুলেটৰ",intro:"আপোনাৰ বাহনৰ মাইলেজ নিৰ্ণয় কৰক, যাত্ৰাৰ বাবে প্ৰয়োজনীয় ইন্ধনৰ পৰিমাণ আৰু সম্ভাৱ্য খৰচৰ হিচাপ কৰক।",instruction:"দূৰত্ব, ব্যৱহৃত ইন্ধন আৰু স্থানীয় ইন্ধনৰ দাম নিজে ভৰাওক। ফলাফল আপোনাৰ দিয়া তথ্যৰ ওপৰত ভিত্তি কৰি অনুমান হিচাপে দেখুওৱা হয়।",
+mileageTitle:"মাইলেজ কেলকুলেটৰ",mileageSub:"অতিক্ৰম কৰা দূৰত্ব আৰু ব্যৱহৃত ইন্ধনৰ পৰিমাণৰ পৰা বাহনৰ গড় মাইলেজ নিৰ্ণয় কৰক।",distanceLabel:"অতিক্ৰম কৰা দূৰত্ব (কিমি)",fuelUsedLabel:"ব্যৱহৃত ইন্ধন (লিটাৰ)",calculateMileage:"মাইলেজ নিৰ্ণয় কৰক",
+tripTitle:"যাত্ৰাৰ ইন্ধন আৰু খৰচ",tripSub:"যাত্ৰাৰ বাবে কিমান ইন্ধন আৰু ধনৰ প্ৰয়োজন হ'ব তাৰ অনুমান কৰক।",tripDistanceLabel:"যাত্ৰাৰ দূৰত্ব (কিমি)",vehicleMileageLabel:"বাহনৰ মাইলেজ (কিমি/লিটাৰ)",fuelPriceLabel:"ইন্ধনৰ দাম (প্ৰতি লিটাৰ)",calculateTrip:"যাত্ৰাৰ খৰচ নিৰ্ণয় কৰক",
+monthlyTitle:"মাহেকীয়া ইন্ধনৰ খৰচ",monthlySub:"দৈনিক যাত্ৰাৰ ভিত্তিত মাহেকীয়া ইন্ধন আৰু খৰচৰ অনুমান কৰক।",dailyDistanceLabel:"দৈনিক দূৰত্ব (কিমি)",monthlyMileageLabel:"বাহনৰ মাইলেজ (কিমি/লিটাৰ)",monthlyPriceLabel:"ইন্ধনৰ দাম (প্ৰতি লিটাৰ)",daysLabel:"মাহত যাত্ৰাৰ দিন",calculateMonthly:"মাহেকীয়া খৰচ নিৰ্ণয় কৰক",
+compareTitle:"দুখন বাহনৰ তুলনা",compareSub:"একে দূৰত্বৰ যাত্ৰাত দুটা বাহনৰ আনুমানিক ইন্ধনৰ খৰচ তুলনা কৰক।",compareDistanceLabel:"যাত্ৰাৰ দূৰত্ব (কিমি)",vehicleAMileage:"বাহন A-ৰ মাইলেজ (কিমি/লিটাৰ)",vehicleBMileage:"বাহন B-ৰ মাইলেজ (কিমি/লিটাৰ)",comparePriceLabel:"ইন্ধনৰ দাম (প্ৰতি লিটাৰ)",compareVehicles:"ইন্ধনৰ খৰচ তুলনা কৰক",
+tipsTitle:"সহায়ক তথ্য",tip1Title:"প্ৰকৃত তথ্য ব্যৱহাৰ কৰক",tip1Text:"ভাল মাইলেজৰ অনুমানৰ বাবে অতিক্ৰম কৰা দূৰত্ব আৰু ভৰোৱা ইন্ধনৰ পৰিমাণ সঠিকভাৱে লিখক।",tip2Title:"স্থানীয় দাম পৰীক্ষা কৰক",tip2Text:"স্থান আৰু তাৰিখ অনুসৰি ইন্ধনৰ দাম সলনি হ'ব পাৰে। বৰ্তমানৰ প্ৰযোজ্য দাম লিখক।",tip3Title:"কেৱল অনুমান",tip3Text:"যান-জঁট, পথৰ অৱস্থা, বোজা আৰু গাড়ী চলোৱাৰ ধৰণ অনুসৰি প্ৰকৃত মাইলেজ আৰু খৰচ বেলেগ হ'ব পাৰে।",disclaimer:"এই কেলকুলেটৰে কেৱল আনুমানিক ফলাফল দিয়ে। ই লাইভ ইন্ধনৰ দাম বা বাহনৰ তথ্য সংগ্ৰহ নকৰে। মুদ্ৰা ₹ হিচাপে দেখুওৱা হৈছে; আপোনাৰ স্থানৰ প্ৰযোজ্য দাম লিখক।",print:"প্ৰিণ্ট / PDF হিচাপে সংৰক্ষণ",tagline:"সৃষ্টি • অনুপ্ৰেৰণা • বিকাশ",created:"নিৰ্মাতা: বিদ্যুৎ কলিতা",
+invalid:"অনুগ্ৰহ কৰি সকলো প্ৰয়োজনীয় স্থানত শূন্যতকৈ ডাঙৰ সঠিক সংখ্যা লিখক।",mileageResult:"আনুমানিক মাইলেজ",fuelNeeded:"প্ৰয়োজনীয় ইন্ধন",estimatedCost:"আনুমানিক খৰচ",totalDistance:"মুঠ দূৰত্ব",monthlyDistance:"মাহেকীয়া দূৰত্ব",monthlyFuel:"মাহেকীয়া ইন্ধন",vehicleA:"বাহন A-ৰ খৰচ",vehicleB:"বাহন B-ৰ খৰচ",saving:"আনুমানিক কম খৰচ",perMonth:"প্ৰতি মাহে",litres:"লিটাৰ",kmpl:"কিমি/লিটাৰ",currency:"₹"
+},
+hi:{
+eyebrow:"स्मार्ट यात्रा उपयोगिता",heading:"ईंधन खर्च और माइलेज कैलकुलेटर",intro:"अपने वाहन का माइलेज निकालें, यात्रा के लिए आवश्यक ईंधन का अनुमान लगाएँ और संभावित खर्च की गणना करें।",instruction:"दूरी, ईंधन की मात्रा और अपने क्षेत्र का ईंधन मूल्य भरें। परिणाम आपके दिए गए आँकड़ों पर आधारित अनुमान हैं।",
+mileageTitle:"माइलेज कैलकुलेटर",mileageSub:"चली गई दूरी और उपयोग किए गए ईंधन से वाहन का औसत माइलेज जानें।",distanceLabel:"तय की गई दूरी (किमी)",fuelUsedLabel:"उपयोग किया गया ईंधन (लीटर)",calculateMileage:"माइलेज निकालें",
+tripTitle:"यात्रा ईंधन और खर्च कैलकुलेटर",tripSub:"यात्रा के लिए आवश्यक ईंधन और संभावित खर्च का अनुमान लगाएँ।",tripDistanceLabel:"यात्रा की दूरी (किमी)",vehicleMileageLabel:"वाहन का माइलेज (किमी/लीटर)",fuelPriceLabel:"ईंधन की कीमत (₹ प्रति लीटर)",calculateTrip:"यात्रा खर्च निकालें",
+monthlyTitle:"मासिक ईंधन खर्च",monthlySub:"दैनिक यात्रा के आधार पर मासिक ईंधन और खर्च का अनुमान लगाएँ।",dailyDistanceLabel:"दैनिक दूरी (किमी)",monthlyMileageLabel:"वाहन का माइलेज (किमी/लीटर)",monthlyPriceLabel:"ईंधन की कीमत (₹ प्रति लीटर)",daysLabel:"महीने में यात्रा के दिन",calculateMonthly:"मासिक खर्च निकालें",
+compareTitle:"दो वाहनों की तुलना",compareSub:"एक ही यात्रा के लिए दो वाहनों के अनुमानित ईंधन खर्च की तुलना करें।",compareDistanceLabel:"यात्रा की दूरी (किमी)",vehicleAMileage:"वाहन A का माइलेज (किमी/लीटर)",vehicleBMileage:"वाहन B का माइलेज (किमी/लीटर)",comparePriceLabel:"ईंधन की कीमत (₹ प्रति लीटर)",compareVehicles:"ईंधन खर्च की तुलना करें",
+tipsTitle:"उपयोगी जानकारी",tip1Title:"वास्तविक आँकड़े भरें",tip1Text:"बेहतर अनुमान के लिए तय की गई दूरी और भरे गए ईंधन की मात्रा सही-सही दर्ज करें।",tip2Title:"स्थानीय कीमत जाँचें",tip2Text:"ईंधन की कीमत स्थान और तारीख के अनुसार बदल सकती है। अपने क्षेत्र की वर्तमान कीमत भरें।",tip3Title:"केवल अनुमान",tip3Text:"ट्रैफिक, सड़क की स्थिति, भार और ड्राइविंग शैली के कारण वास्तविक माइलेज और खर्च अलग हो सकते हैं।",disclaimer:"यह कैलकुलेटर केवल अनुमान देता है। यह लाइव ईंधन कीमत या वाहन डेटा प्राप्त नहीं करता। मुद्रा ₹ में दिखाई जाती है; अपने क्षेत्र की लागू कीमत भरें।",print:"प्रिंट / PDF के रूप में सेव करें",tagline:"बनाएँ • प्रेरित करें • आगे बढ़ें",created:"निर्माता: Bidyut Kalita",
+invalid:"कृपया सभी आवश्यक स्थानों में शून्य से बड़ी सही संख्याएँ भरें।",mileageResult:"अनुमानित माइलेज",fuelNeeded:"आवश्यक ईंधन",estimatedCost:"अनुमानित खर्च",totalDistance:"कुल दूरी",monthlyDistance:"मासिक दूरी",monthlyFuel:"मासिक ईंधन",vehicleA:"वाहन A का खर्च",vehicleB:"वाहन B का खर्च",saving:"अनुमानित कम खर्च",perMonth:"प्रति माह",litres:"लीटर",kmpl:"किमी/लीटर",currency:"₹"
+}
+};
+let lang="en";
+const $=id=>document.getElementById(id);
+const n=id=>Number($(id).value);
+const valid=(...values)=>values.every(v=>Number.isFinite(v)&&v>0);
+const fmt=v=>new Intl.NumberFormat(lang==="en"?"en-IN":lang==="as"?"as-IN":"hi-IN",{maximumFractionDigits:2}).format(v);
+const money=v=>"₹"+fmt(v);
+function show(id,title,big,items=[]){
+ const el=$(id);el.classList.add("show");
+ el.innerHTML=`<div class="result-title">${title}</div><div class="big">${big}</div><div class="details">${items.map(([a,b])=>`<div class="detail"><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>`;
+}
+function error(id){const el=$(id);el.classList.add("show");el.innerHTML=`<strong>${t[lang].invalid}</strong>`;}
+$("mileageBtn").addEventListener("click",()=>{
+ const d=n("distance"),f=n("fuelUsed");if(!valid(d,f))return error("mileageResult");
+ show("mileageResult",t[lang].mileageResult,fmt(d/f)+" "+t[lang].kmpl,[[t[lang].totalDistance,fmt(d)+" km"],[t[lang].fuelUsedLabel,fmt(f)+" "+t[lang].litres]]);
+});
+$("tripBtn").addEventListener("click",()=>{
+ const d=n("tripDistance"),m=n("mileage"),p=n("fuelPrice");if(!valid(d,m,p))return error("tripResult");
+ const fuel=d/m,cost=fuel*p;show("tripResult",t[lang].estimatedCost,money(cost),[[t[lang].fuelNeeded,fmt(fuel)+" "+t[lang].litres],[t[lang].totalDistance,fmt(d)+" km"]]);
+});
+$("monthlyBtn").addEventListener("click",()=>{
+ const d=n("dailyDistance"),m=n("monthlyMileage"),p=n("monthlyPrice"),days=n("days");if(!valid(d,m,p,days)||days>31)return error("monthlyResult");
+ const distance=d*days,fuel=distance/m,cost=fuel*p;show("monthlyResult",t[lang].estimatedCost,money(cost)+" / "+t[lang].perMonth,[[t[lang].monthlyDistance,fmt(distance)+" km"],[t[lang].monthlyFuel,fmt(fuel)+" "+t[lang].litres]]);
+});
+$("compareBtn").addEventListener("click",()=>{
+ const d=n("compareDistance"),a=n("mileageA"),b=n("mileageB"),p=n("comparePrice");if(!valid(d,a,b,p))return error("compareResult");
+ const ca=d/a*p,cb=d/b*p,diff=Math.abs(ca-cb),winner=ca<cb?"A":"B";
+ show("compareResult",t[lang].saving,money(diff),[[t[lang].vehicleA,money(ca)],[t[lang].vehicleB,money(cb)],[t[lang].saving+" ("+winner+")",money(diff)]]);
+});
+document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>{
+ lang=btn.dataset.lang;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b===btn));
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[lang][key])el.textContent=t[lang][key];});
+}));
+$("printBtn").addEventListener("click",()=>window.print());
+})();
+</script>
+</body>
+</html>
