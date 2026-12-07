@@ -95,7 +95,50 @@ footer{text-align:center;background:#e8f1ed;padding:26px 16px 32px;color:var(--m
   </article>
  </section>
 </main>
-<footer><strong>BIDYUTSCREATIONS</strong><br><span data-i18n="tagline">Create • Inspire • Grow</span><br><span data-i18n="created">Created by Bidyut Kalita</span></footer>
+<footer class="site-footer">
+    <strong>BIDYUTSCREATIONS</strong>
+    <p>Create • Inspire • Grow</p>
+    <p>Created by Bidyut Kalita</p>
+    <p>
+        © <span id="copyright-year"></span>
+        Bidyut Kalita. All Rights Reserved.
+    </p>
+    <small>
+        Original design, branding and content protected by copyright.
+        Third-party materials remain subject to their respective licences.
+    </small>
+</footer>
+
+<style>
+.site-footer {
+    margin-top: 40px;
+    padding: 30px 15px;
+    text-align: center;
+    background: #eaf3f0;
+    color: #17665b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.site-footer strong {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+.site-footer p {
+    margin: 5px 0;
+}
+.site-footer small {
+    display: block;
+    max-width: 600px;
+    margin: 12px auto 0;
+    color: #718680;
+    font-size: 10px;
+}
+</style>
+
+<script>
+document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();
+</script>
 <script>
 (() => {
 "use strict";
